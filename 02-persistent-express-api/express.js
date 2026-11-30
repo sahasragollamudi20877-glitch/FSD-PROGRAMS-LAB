@@ -90,8 +90,10 @@ app.delete("/api/v1/faculty/:id", (req, res) => {
     }
 });
 
-app.listen(8080, () => {
-    console.log("Server is running on port 8080");
+const PORT = process.env.PORT || 8080;
+
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Server is running on port ${PORT}`);
 });
 //curl -X POST http://localhost:8080/api/v1/faculty -H "Content-Type: application/json" -d '{"name": "John Doe", "dept": "Computer Science","salary": 50000}{'message': 'Faculty created successfully', 'data': {'id': 1, 'name': 'John Doe', 'dept': 'Computer Science', 'salary': 50000}}
 //curl -X GET http://localhost:8080/api/v1/faculty{'message': 'Faculty retrieved successfully', 'data': [{'id': 1, 'name': 'John Doe', 'dept': 'Computer Science', 'salary': 50000}
